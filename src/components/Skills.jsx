@@ -22,14 +22,20 @@ const Skills = ({ headingId }) => {
               {t(`skills.categories.${group.id}`)}
             </h3>
             <ul className="mt-4 flex flex-wrap gap-2">
-              {group.items.map((item) => (
-                <li
-                  key={item}
-                  className="font-tech rounded-full border border-white/10 px-3 py-1.5 text-sm text-[#e7eef8]"
-                >
-                  {item}
-                </li>
-              ))}
+              {group.items.map((item) => {
+                const labelKey = `skills.labels.${item}`;
+                const translated = t(labelKey);
+                const label = translated === labelKey ? item : translated;
+
+                return (
+                  <li
+                    key={item}
+                    className="font-tech rounded-full border border-white/10 px-3 py-1.5 text-sm text-[#e7eef8]"
+                  >
+                    {label}
+                  </li>
+                );
+              })}
             </ul>
           </section>
         ))}

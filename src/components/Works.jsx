@@ -43,6 +43,13 @@ const ProjectLinks = ({ source, demo, t }) => {
   );
 };
 
+const Detail = ({ label, text }) => (
+  <>
+    <p className="mt-4 text-sm font-medium text-[#d5e2f4]">{label}</p>
+    <p className="mt-1 leading-relaxed text-secondary">{text}</p>
+  </>
+);
+
 const FeaturedProject = ({ project, t }) => {
   const name = t(`works.items.${project.id}.name`);
   const highlights = t(`works.items.${project.id}.highlights`);
@@ -63,18 +70,20 @@ const FeaturedProject = ({ project, t }) => {
       ) : null}
       <div className="p-6 sm:p-7">
         <h3 className="text-xl font-semibold text-white">{name}</h3>
-        <p className="mt-5 text-sm font-medium text-[#d5e2f4]">{t("works.problemLabel")}</p>
-        <p className="mt-1 leading-relaxed text-secondary">{t(`works.items.${project.id}.problem`)}</p>
-        <p className="mt-4 text-sm font-medium text-[#d5e2f4]">{t("works.builtLabel")}</p>
-        <p className="mt-1 leading-relaxed text-secondary">{t(`works.items.${project.id}.built`)}</p>
+        <Detail label={t("works.domainLabel")} text={t(`works.items.${project.id}.domain`)} />
+        <Detail label={t("works.statusLabel")} text={t(`works.items.${project.id}.status`)} />
+        <Detail label={t("works.problemLabel")} text={t(`works.items.${project.id}.problem`)} />
+        <Detail label={t("works.builtLabel")} text={t(`works.items.${project.id}.built`)} />
         <ul className="mt-4 list-disc space-y-1.5 ps-5 text-secondary">
           {list.map((item) => (
             <li key={item}>{item}</li>
           ))}
         </ul>
-        <div className="mt-5">
-          <Tags tags={project.tags} />
-        </div>
+        {project.tags.length ? (
+          <div className="mt-5">
+            <Tags tags={project.tags} />
+          </div>
+        ) : null}
         <ProjectLinks source={project.source_code_link} demo={project.live_demo_link} t={t} />
       </div>
     </article>
@@ -101,23 +110,27 @@ const Works = ({ headingId }) => {
         ))}
       </div>
 
-      <h3 className="mt-16 text-lg font-semibold text-white">{t("works.moreLabel")}</h3>
-      <ul className="mt-4 divide-y divide-white/10">
-        {more.map((project) => (
-          <li key={project.id} className="flex flex-col gap-3 py-5 sm:flex-row sm:items-start sm:justify-between">
-            <div className="max-w-2xl">
-              <h4 className="text-base font-semibold text-white">
-                {t(`works.items.${project.id}.name`)}
-              </h4>
-              <p className="mt-1 leading-relaxed text-secondary">
-                {t(`works.items.${project.id}.summary`)}
-              </p>
-              <ProjectLinks source={project.source_code_link} demo={project.live_demo_link} t={t} />
-            </div>
-            <Tags tags={project.tags} />
-          </li>
-        ))}
-      </ul>
+      {more.length ? (
+        <>
+          <h3 className="mt-16 text-lg font-semibold text-white">{t("works.moreLabel")}</h3>
+          <ul className="mt-4 divide-y divide-white/10">
+            {more.map((project) => (
+              <li key={project.id} className="flex flex-col gap-3 py-5 sm:flex-row sm:items-start sm:justify-between">
+                <div className="max-w-2xl">
+                  <h4 className="text-base font-semibold text-white">
+                    {t(`works.items.${project.id}.name`)}
+                  </h4>
+                  <p className="mt-1 leading-relaxed text-secondary">
+                    {t(`works.items.${project.id}.summary`)}
+                  </p>
+                  <ProjectLinks source={project.source_code_link} demo={project.live_demo_link} t={t} />
+                </div>
+                {project.tags.length ? <Tags tags={project.tags} /> : null}
+              </li>
+            ))}
+          </ul>
+        </>
+      ) : null}
     </>
   );
 };

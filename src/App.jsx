@@ -2,7 +2,16 @@ import { lazy, Suspense } from "react";
 import { HashRouter, Route, Routes, useLocation } from "react-router-dom";
 import { MotionConfig } from "framer-motion";
 
-import { About, Contact, Experience, Hero, Navbar, Skills, Works } from "./components";
+import {
+  About,
+  CertificationsSection,
+  Contact,
+  EducationSection,
+  Hero,
+  Navbar,
+  Skills,
+  Works,
+} from "./components";
 import { LanguageProvider, useLanguage } from "./utils/i18n";
 import { scrollToSection } from "./utils/scroll";
 
@@ -16,8 +25,9 @@ const Portfolio = () => (
     <Hero />
     <About />
     <Skills />
-    <Experience />
     <Works />
+    <CertificationsSection />
+    <EducationSection />
     <Contact />
   </>
 );
