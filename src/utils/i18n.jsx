@@ -327,6 +327,14 @@ const translations = {
           context: "2024",
           points: ["Formation professionnelle au développement web et mobile."],
         },
+        edu5: {
+          title: "Baccalauréat en Sciences",
+          context: "2024",
+          points: [
+            "Diplôme d'études secondaires, filière scientifique.",
+            "Année d'obtention : 2024.",
+          ],
+        },
       },
     },
     contact: {
@@ -658,6 +666,14 @@ const translations = {
           context: "2024",
           points: ["Professional training in web and mobile development."],
         },
+        edu5: {
+          title: "Baccalaureate in Science",
+          context: "2024",
+          points: [
+            "Secondary-school diploma, science track.",
+            "Year obtained: 2024.",
+          ],
+        },
       },
     },
     contact: {
@@ -977,6 +993,14 @@ const translations = {
           title: "تكوين في تطوير الويب والهاتف",
           context: "2024",
           points: ["تكوين مهني في تطوير تطبيقات الويب والهاتف."],
+        },
+        edu5: {
+          title: "بكالوريا علوم",
+          context: "2024",
+          points: [
+            "شهادة التعليم الثانوي، شعبة علمية.",
+            "سنة الحصول: 2024.",
+          ],
         },
       },
     },

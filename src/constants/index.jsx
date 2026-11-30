@@ -59,6 +59,7 @@ export const educationItems = [
   { id: "edu2" },
   { id: "edu3" },
   { id: "edu4" },
+  { id: "edu5" },
 ];
 
 export const certificationItems = [
